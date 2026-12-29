@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلش کارت — دین و زندگی دوازدهم انسانی | درس هشتم (بازگشت)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdfaf0;
+    --cream2:#f4ecd6;
+    --gold:#c9a227;
+    --gold-soft:#e6cf86;
+    --deep:#0b3b3a;
+    --deep2:#12504e;
+    --ink:#0d2b2b;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, #17534f 0%, #0b3231 45%, #06201f 100%);
+    color:var(--ink);
+    padding:26px 16px 70px;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .app{width:100%;max-width:860px;}
+
+  /* ---------- HEADER ---------- */
+  header.title{text-align:center;margin-bottom:26px;}
+  header.title h1{
+    margin:0 0 6px;
+    font-size:clamp(1.45rem,5vw,2.35rem);
+    font-weight:900;
+    color:#fbf6e6;
+    letter-spacing:.3px;
+    line-height:1.7;
+    text-shadow:0 3px 16px rgba(0,0,0,.55);
+  }
+  header.title h1 span{color:var(--gold-soft);}
+  .gold-line{
+    width:150px;height:3px;margin:14px auto 14px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    border-radius:3px;
+  }
+  .meta{
+    font-size:.95rem;
+    color:#e2d3a0;
+    line-height:2;
+    font-weight:500;
+  }
+  .meta b{color:#fff6dd;font-weight:700;}
+
+  /* ---------- MENU ---------- */
+  .menu{display:flex;flex-direction:column;gap:13px;margin-top:8px;}
+  .menu-btn{
+    width:100%;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 20px;
+    font-family:inherit;
+    font-size:1.03rem;
+    font-weight:700;
+    color:var(--deep);
+    text-align:right;
+    background:linear-gradient(135deg,#fffdf7 0%, #f3ead2 100%);
+    border:1px solid rgba(201,162,39,.55);
+    border-right:7px solid var(--gold);
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,.30);
+    transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+  }
+  .menu-btn:hover{
+    transform:translateX(-7px);
+    box-shadow:0 12px 28px rgba(0,0,0,.42);
+    background:linear-gradient(135deg,#ffffff 0%, #f7eecf 100%);
+  }
+  .menu-btn:active{transform:translateX(-3px) scale(.995);}
+  .menu-btn .num{
+    flex:0 0 auto;
+    width:38px;height:38px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:var(--deep);
+    color:var(--gold-soft);
+    font-size:.95rem;font-weight:900;
+    box-shadow:inset 0 0 0 2px rgba(201,162,39,.55);
+  }
+  .menu-btn .label{flex:1;line-height:1.9;}
+  .menu-btn .count{
+    flex:0 0 auto;
+    font-size:.78rem;font-weight:700;
+    color:#5d5326;
+    background:rgba(201,162,39,.22);
+    border:1px solid rgba(201,162,39,.45);
+    border-radius:999px;
+    padding:4px 11px;
+    white-space:nowrap;
+  }
+  .menu-btn.review{
+    margin-top:16px;
+    background:linear-gradient(135deg,#0f4b49 0%, #0a3332 100%);
+    color:#fdf6e1;
+    border:1px solid var(--gold);
+    border-right:7px solid var(--gold);
+  }
+  .menu-btn.review:hover{background:linear-gradient(135deg,#145a57 0%, #0c3c3a 100%);}
+  .menu-btn.review .num{background:var(--gold);color:#0b3b3a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);}
+  .menu-btn.review .count{color:#fdf6e1;background:rgba(201,162,39,.30);border-color:rgba(230,207,134,.6);}
+
+  /* ---------- CARD SCREEN ---------- */
+  .hidden{display:none !important;}
+
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .back-btn{
+    font-family:inherit;font-size:.92rem;font-weight:700;
+    color:#fdf6e1;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(230,207,134,.55);
+    border-radius:11px;
+    padding:10px 16px;
+    cursor:pointer;
+    transition:.2s;
+    backdrop-filter:blur(4px);
+  }
+  .back-btn:hover{background:rgba(230,207,134,.22);transform:translateY(-2px);}
+  .section-name{
+    font-size:.95rem;font-weight:700;color:var(--gold-soft);
+    text-align:left;flex:1;min-width:140px;
+    line-height:1.8;
+  }
+
+  .counter{
+    text-align:center;
+    color:#dccf9d;
+    font-size:.9rem;
+    font-weight:700;
+    margin-bottom:12px;
+    letter-spacing:.4px;
+  }
+
+  .flashcard{
+    perspective:1600px;
+    width:100%;
+    cursor:pointer;
+    outline:none;
+  }
+  .card-inner{
+    position:relative;
+    width:100%;
+    min-height:430px;
+    transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.4,.15,.2,1);
+  }
+  .flashcard.flipped .card-inner{transform:rotateY(180deg);}
+
+  .card-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:20px;
+    padding:26px 24px 52px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 18px 40px rgba(0,0,0,.40);
+  }
+  .card-front{
+    background:linear-gradient(160deg,#fffdf6 0%, #f5ecd6 100%);
+    border:2px solid rgba(201,162,39,.7);
+  }
+  .card-back{
+    background:linear-gradient(160deg,#11504d 0%, #082f2e 100%);
+    border:2px solid var(--gold);
+    color:#fdf6e1;
+    transform:rotateY(180deg);
+  }
+
+  .face-label{
+    align-self:flex-start;
+    font-size:.78rem;
+    font-weight:900;
+    letter-spacing:.5px;
+    padding:5px 14px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .card-front .face-label{background:var(--deep);color:var(--gold-soft);}
+  .card-back .face-label{background:var(--gold);color:#0b3b3a;}
+
+  .card-tag{
+    align-self:flex-start;
+    font-size:.74rem;
+    font-weight:700;
+    color:#6d6231;
+    background:rgba(201,162,39,.18);
+    border:1px dashed rgba(201,162,39,.6);
+    border-radius:8px;
+    padding:4px 10px;
+    margin-bottom:12px;
+    display:none;
+  }
+  .card-tag.show{display:inline-block;}
+
+  .q-text{
+    margin:0;
+    font-size:1.13rem;
+    font-weight:700;
+    line-height:2.15;
+    color:var(--deep);
+    white-space:pre-line;
+  }
+  .a-text{
+    margin:0;
+    font-size:1.08rem;
+    font-weight:500;
+    line-height:2.2;
+    color:#fdf6e1;
+    white-space:pre-line;
+  }
+  .hint{
+    position:absolute;
+    bottom:16px;
+    right:24px;
+    left:24px;
+    text-align:center;
+    font-size:.78rem;
+    font-weight:500;
+    opacity:.75;
+  }
+  .card-front .hint{color:#7a6c33;}
+  .card-back .hint{color:#d8c78f;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    display:flex;
+    gap:14px;
+    margin-top:22px;
+  }
+  .nav-btn{
+    flex:1;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:700;
+    padding:15px 10px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.22s;
+    background:linear-gradient(135deg,#fffdf7,#f0e6c9);
+    color:var(--deep);
+    border:1px solid rgba(201,162,39,.6);
+    box-shadow:0 8px 20px rgba(0,0,0,.28);
+  }
+  .nav-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.38);}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
+
+  @media (max-width:520px){
+    body{padding:18px 12px 50px;}
+    .card-inner{min-height:480px;}
+    .card-face{padding:20px 18px 50px;}
+    .q-text{font-size:1.02rem;line-height:2.05;}
+    .a-text{font-size:.98rem;line-height:2.1;}
+    .menu-btn{font-size:.95rem;padding:15px 15px;}
+    .menu-btn .num{width:34px;height:34px;font-size:.85rem;}
+    .menu-btn .count{font-size:.7rem;padding:3px 9px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ======= عنوان ======= -->
+  <header class="title">
+    <h1>درس هشتم دینی دوازدهم انسانی <span>(بازگشت)</span></h1>
+    <div class="gold-line"></div>
+    <div class="meta">
+      تنظیم‌کننده: <b>یاسمین ساجدی</b> &nbsp;|&nbsp; استان لرستان &nbsp;|&nbsp; سرگروه شهر دورود
+    </div>
+  </header>
+
+  <!-- ======= منوی بخش‌ها ======= -->
+  <main id="menuScreen">
+    <div class="menu" id="menuBox"></div>
+  </main>
+
+  <!-- ======= صفحه کارت ======= -->
+  <section id="cardScreen" class="hidden">
+    <div class="topbar">
+      <button class="back-btn" id="backBtn">⟵ بازگشت به منو</button>
+      <div class="section-name" id="sectionName"></div>
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="کارت سؤال و پاسخ">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="face-label">سؤال</span>
+          <span class="card-tag" id="cardTag"></span>
+          <p class="q-text" id="qText"></p>
+          <span class="hint">برای دیدن پاسخ، روی کارت کلیک کنید</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="face-label">پاسخ</span>
+          <p class="a-text" id="aText"></p>
+          <span class="hint">برای بازگشت به سؤال، کلیک کنید</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="nav-btn" id="prevBtn">→ سؤال قبلی</button>
+      <button class="nav-btn" id="nextBtn">سؤال بعدی ←</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============ داده‌ها — تمام سؤال و جواب‌های فایل ورد، بدون حذف و خلاصه‌سازی ============ */
+const SECTIONS = [
+  {
+    title: 'بخش ۱ — تدبیر در آیات قرآن و حدیث',
+    cards: [
+      {
+        q: 'الف) با توجه به آیه‌ی «أَفَمَنْ أَسَّسَ بُنْیَانَهُ عَلَی تَقْوَى مِنَ اللهِ وَ رِضْوَانٍ خَیْرٌ ...» انسان خردمند و عاقبت‌اندیش چه شیوه‌ای از زندگی را برمی‌گزیند؟\n۱) زندگی دینی و عمل به احکام الهی\n۲) زندگی مبتنی بر تقوای الهی',
+        a: 'زندگی مبتنی بر تقوای الهی'
+      },
+      {
+        q: 'ب) مطابق آیه‌ی «إِنَّ اللهَ یَغْفِرُ الذُّنُوبَ جَمِیعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِیمُ» با .......... همه‌ی گناهان حتی شرک هم آمرزیده می‌شوند.',
+        a: 'توبه'
+      }
+    ]
+  },
+  {
+    title: 'بخش ۲ — درستی یا نادرستی گزاره‌ها',
+    cards: [
+      {
+        q: 'الف) اگر چه درِ توبه همیشه باز است، توفیق توبه همواره نیست.',
+        a: 'درست'
+      },
+      {
+        q: 'ب) به زبان آوردن استغفرالله بدون پشیمانی قلبی توبه محسوب می‌شود.',
+        a: 'نادرست'
+      },
+      {
+        q: 'ج) تکرار توبه، حتی اگر واقعی باشد، سبب دور شدن انسان از خدا و عدم پذیرش توبه‌ی او می‌شود.',
+        a: 'نادرست'
+      }
+    ]
+  },
+  {
+    title: 'بخش ۳ — پاسخ کوتاه',
+    cards: [
+      {
+        q: 'الف) فرد توبه‌کننده در جبران حقوق افرادی که به آن‌ها دسترسی ندارد چه وظایفی دارد؟ (۳ مورد)',
+        a: 'به نیابت از آن‌ها صدقه دهد، برای ایشان دعای خیر کند و طلب آمرزش کند.'
+      },
+      {
+        q: 'ب) پیامد کوتاهی مردم در عمل به وظیفه‌ی امر به معروف و نهی از منکر در جامعه چیست؟',
+        a: 'گناهان جامعه قوی‌تر و محکم‌تر می‌شوند و در تمام سطح جامعه نفوذ می‌کنند.'
+      },
+      {
+        q: 'ج) عبارت «تو هنوز جوانی و فرصت توبه داری» به کدام یک از حیله‌های شیطان اشاره دارد؟',
+        a: 'تسویف'
+      }
+    ]
+  },
+  {
+    title: 'بخش ۴ — تعریف اصطلاح',
+    cards: [
+      {
+        q: 'الف) انقلاب علیه خود',
+        a: 'یعنی انسان با پیروی از عقل می‌تواند علیه تمام تمایلات ناپسند خود قیام کند.'
+      },
+      {
+        q: 'ب) پیرایش یا تخلیه',
+        a: 'گناه، آلودگی است و توبه، پاک شدن از آلودگی است. توبه گناهان را از قلب خارج می‌کند و آن را شست‌وشو می‌دهد.'
+      }
+    ]
+  },
+  {
+    title: 'بخش ۵ — پاسخ کامل',
+    cards: [
+      {
+        q: 'الف) چرا بهترین زمان برای توبه، دوره‌ی جوانی می‌باشد نه دوره‌ی پیری؟ توضیح دهید.',
+        a: 'بهترین زمان برای توبه، دوره‌ای است که امکان توبه بیشتر و انجام آن آسان‌تر و جبران گذشته راحت‌تر است. دوره‌ی جوانی دوره‌ی انعطاف‌پذیری و دگرگونی و پذیرش، و دوره‌ی پیری دوره‌ی کم شدن انعطاف و تثبیت خوی و خصلت‌هاست. اگر در دوره‌ی جوانی خصلت‌هایی در انسان پدید آمد و ماندگار شد، خارج کردن آن‌ها در پیری بسیار سخت و طاقت‌فرسا خواهد بود.'
+      },
+      {
+        q: 'ب) از چه رو امام خمینی بهار توبه را ایام جوانی می‌داند؟',
+        a: 'زیرا در جوانی بار گناهان کمتر و تیرگی قلب و ظلمت درون اندک‌تر و شرایط توبه سهل و آسان‌تر است. انسان در پیری حرص، طمع، حب جاه و مال و طول آرزویش بیشتر است.'
+      },
+      {
+        q: 'ج) چرا شیطان با روش گام به گام انسان را به شقاوت می‌کشاند؟ با ذکر مثال توضیح دهید.',
+        a: 'تا در این فرایند تدریجی، متوجه زشتی گناه و قبح آن نشود و اقدام به توبه نکند. برای مثال شیطان از همان ابتدا انسان را به رابطه‌ی نامشروع با جنس مخالف دعوت نمی‌کند، بلکه در گام اول سخن از یک دوستی ساده به میان می‌آورد، دوستی که فقط در حد صحبت و درد دل کردن است. اما در گام‌های بعدی به صورت تدریجی چنان دوستی را پیش می‌برد که فرد خود را غرق در فساد و آلودگی می‌بیند.'
+      }
+    ]
+  }
+];
+
+/* ============ صدا ============ */
+let actx = null;
+function tone(freq, dur, type, vol, delay){
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime + (delay || 0);
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }catch(e){ /* بی‌صدا در صورت عدم پشتیبانی */ }
+}
+const sfx = {
+  menu:  () => tone(660, 0.09, 'sine', 0.07),
+  back:  () => tone(430, 0.11, 'sine', 0.07),
+  next:  () => { tone(720, 0.07, 'sine', 0.06); tone(900, 0.08, 'sine', 0.05, 0.07); },
+  prev:  () => { tone(560, 0.07, 'sine', 0.06); tone(440, 0.08, 'sine', 0.05, 0.07); },
+  flip:  () => { tone(520, 0.06, 'triangle', 0.06); tone(780, 0.09, 'triangle', 0.05, 0.06); }
+};
+
+/* ============ عناصر ============ */
+const menuBox     = document.getElementById('menuBox');
+const menuScreen  = document.getElementById('menuScreen');
+const cardScreen  = document.getElementById('cardScreen');
+const sectionName = document.getElementById('sectionName');
+const counter     = document.getElementById('counter');
+const flashcard   = document.getElementById('flashcard');
+const qText       = document.getElementById('qText');
+const aText       = document.getElementById('aText');
+const cardTag     = document.getElementById('cardTag');
+const prevBtn     = document.getElementById('prevBtn');
+const nextBtn     = document.getElementById('nextBtn');
+const backBtn     = document.getElementById('backBtn');
+
+/* ============ ساخت منو ============ */
+SECTIONS.forEach((sec, i) => {
+  const b = document.createElement('button');
+  b.className = 'menu-btn';
+  b.innerHTML =
+    '<span class="num">' + toFa(i + 1) + '</span>' +
+    '<span class="label">' + sec.title + '</span>' +
+    '<span class="count">' + toFa(sec.cards.length) + ' سؤال</span>';
+  b.addEventListener('click', () => {
+    sfx.menu();
+    openDeck(sec.cards, sec.title, false);
+  });
+  menuBox.appendChild(b);
+});
+
+/* دکمه مرور همه سؤالات — در انتهای دکمه‌ها */
+const allCards = [];
+SECTIONS.forEach(sec => sec.cards.forEach(c => allCards.push({ q: c.q, a: c.a, tag: sec.title })));
+
+const reviewBtn = document.createElement('button');
+reviewBtn.className = 'menu-btn review';
+reviewBtn.innerHTML =
+  '<span class="num">★</span>' +
+  '<span class="label">مرور همه سؤالات</span>' +
+  '<span class="count">' + toFa(allCards.length) + ' سؤال</span>';
+reviewBtn.addEventListener('click', () => {
+  sfx.menu();
+  openDeck(allCards, 'مرور همه سؤالات', true);
+});
+menuBox.appendChild(reviewBtn);
+
+/* ============ منطق کارت ============ */
+let deck = [];
+let index = 0;
+let reviewMode = false;
+
+function openDeck(cards, title, isReview){
+  deck = cards;
+  index = 0;
+  reviewMode = !!isReview;
+  sectionName.textContent = title;
+  menuScreen.classList.add('hidden');
+  cardScreen.classList.remove('hidden');
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function render(){
+  const card = deck[index];
+  flashcard.classList.remove('flipped');
+  qText.textContent = card.q;
+  aText.textContent = card.a;
+
+  if(reviewMode && card.tag){
+    cardTag.textContent = card.tag;
+    cardTag.classList.add('show');
+  }else{
+    cardTag.textContent = '';
+    cardTag.classList.remove('show');
+  }
+
+  counter.textContent = 'سؤال ' + toFa(index + 1) + ' از ' + toFa(deck.length);
+  prevBtn.disabled = (index === 0);
+  nextBtn.disabled = (index === deck.length - 1);
+
+  document.querySelector('.card-front').scrollTop = 0;
+  document.querySelector('.card-back').scrollTop = 0;
+}
+
+function flipCard(){
+  sfx.flip();
+  flashcard.classList.toggle('flipped');
+}
+
+flashcard.addEventListener('click', flipCard);
+flashcard.addEventListener('keydown', e => {
+  if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); flipCard(); }
+});
+
+prevBtn.addEventListener('click', () => {
+  if(index > 0){ sfx.prev(); index--; render(); }
+});
+
+nextBtn.addEventListener('click', () => {
+  if(index < deck.length - 1){ sfx.next(); index++; render(); }
+});
+
+backBtn.addEventListener('click', () => {
+  sfx.back();
+  cardScreen.classList.add('hidden');
+  menuScreen.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* کلیدهای جهت‌دار برای راحتی */
+document.addEventListener('keydown', e => {
+  if(cardScreen.classList.contains('hidden')) return;
+  if(e.key === 'ArrowLeft') { if(index < deck.length - 1){ sfx.next(); index++; render(); } }
+  if(e.key === 'ArrowRight'){ if(index > 0){ sfx.prev(); index--; render(); } }
+});
+
+/* اعداد فارسی */
+function toFa(n){
+  const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).replace(/\d/g, d => fa[+d]);
+}
+</script>
+</body>
+</html>
